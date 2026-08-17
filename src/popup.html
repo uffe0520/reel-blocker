@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reel Blocker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect
+          x="2"
+          y="2"
+          width="60"
+          height="60"
+          rx="16"
+          stroke="currentColor"
+          stroke-opacity="0.2"
+          stroke-width="3"
+        />
+        <path d="M26 21 44 32 26 43V21Z" fill="currentColor" fill-opacity="0.9" />
+        <!-- Fat background stroke punches a gap so the slash reads clearly. -->
+        <path d="M14 50 50 14" stroke="var(--bg)" stroke-width="11" stroke-linecap="round" />
+        <path
+          d="M14 50 50 14"
+          stroke="currentColor"
+          stroke-width="4.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      <div class="head-text">
+        <h1>Reel Blocker</h1>
+        <p id="status">Loading</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="master" />
+        <span class="track"></span>
+      </label>
+    </header>
+
+    <section class="group">
+      <h2>Blocking</h2>
+      <ul id="sites" class="rows"></ul>
+    </section>
+
+    <section class="group">
+      <h2>Extras</h2>
+      <ul id="extras" class="rows"></ul>
+    </section>
+
+    <footer class="foot">
+      <span id="stats">&nbsp;</span>
+      <span class="shortcut">Alt + Shift + R</span>
+    </footer>
+
+    <script src="rules.js"></script>
+    <script src="host-extension.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

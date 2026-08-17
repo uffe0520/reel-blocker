@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reel Blocker DOM tests</title>
+    <!--
+      DOM level tests for the scrubber and the stylesheets, run in a real
+      browser engine so :has() and the attribute selectors are checked by the
+      thing that will actually evaluate them, with no jsdom dependency.
+
+      Open this file directly in Chrome, Firefox or Safari. Green is a pass.
+    -->
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/instagram.css" />
+    <link rel="stylesheet" href="../styles/facebook.css" />
+    <link rel="stylesheet" href="../styles/youtube.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #fbfbfd;
+        color: #16161a;
+        font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      #summary {
+        margin: 0 0 18px;
+        font-weight: 700;
+      }
+      .ok {
+        color: #0a7d33;
+      }
+      .bad {
+        color: #c81e1e;
+        font-weight: 700;
+      }
+      li {
+        list-style: none;
+        margin: 2px 0;
+      }
+      h2 {
+        font-size: 13px;
+        margin: 18px 0 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #6b6b76;
+      }
+      #fixtures {
+        position: absolute;
+        left: -99999px;
+        top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Reel Blocker DOM tests</h1>
+    <p id="summary">running</p>
+    <div id="results"></div>
+
+    <!-- Fixtures live off screen but stay in the layout tree so that
+         getComputedStyle reports what the stylesheets actually do. -->
+    <div id="fixtures"></div>
+
+    <script src="../src/rules.js"></script>
+    <script src="../src/dom.js"></script>
+    <script src="dom-cases.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+/*
+ * Reel Blocker: Instagram.
+ *
+ * Instagram ships build-hashed class names that rotate every few weeks, so
+ * every selector here keys off hrefs, ARIA labels or roles instead. Reels
+ * always live under /reels/ or /reel/, and that has been stable for years.
+ *
+ * Stories (/stories/), the inbox (/direct/) and normal posts (/p/) are never
+ * touched.
+ *
+ * Every rule is scoped to [data-rb-site="instagram"]. The extension loads one
+ * stylesheet per site, but the userscript build ships all of them in a single
+ * style element, and /reel/ means different things on different sites.
+ */
+
+/* Reels entry in the left rail, in the mobile tab bar, and the Reels tab on
+   a profile page such as /someone/reels/. */
+html[data-rb="on"][data-rb-site="instagram"] a[href="/reels/"],
+html[data-rb="on"][data-rb-site="instagram"] a[href^="/reels/"],
+html[data-rb="on"][data-rb-site="instagram"] a[href$="/reels/"],
+html[data-rb="on"][data-rb-site="instagram"] a[href^="https://www.instagram.com/reels/"] {
+  display: none !important;
+}
+
+/* Nav entries that carry only an icon. */
+html[data-rb="on"][data-rb-site="instagram"] nav a:has(svg[aria-label="Reels"]),
+html[data-rb="on"][data-rb-site="instagram"] [role="navigation"] a:has(svg[aria-label="Reels"]),
+html[data-rb="on"][data-rb-site="instagram"] [role="navigation"] [role="link"]:has(svg[aria-label="Reels"]) {
+  display: none !important;
+}
+
+/* Audio attribution links only ever appear on reels. Skipped inside the
+   inbox so a reel someone sent you does not tear a hole in the thread. */
+html[data-rb="on"][data-rb-site="instagram"]:not([data-rb-zone="direct"]) a[href*="/reels/audio/"] {
+  display: none !important;
+}

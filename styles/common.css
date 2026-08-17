@@ -1,0 +1,30 @@
+/*
+ * Reel Blocker: shared rules, loaded on every supported site.
+ *
+ * Everything is gated on html[data-rb="on"], which the content script stamps
+ * synchronously at document_start. Switching the blocker off removes that one
+ * attribute and the page returns to normal with no reflow bookkeeping.
+ */
+
+html[data-rb="on"] [data-rb-hidden] {
+  display: none !important;
+}
+
+/* A URL that is a reel surface end to end: hide the page, keep the block
+   screen visible. The overlay lives on <html>, not inside <body>. */
+html[data-rb="on"][data-rb-blocked="1"] {
+  overflow: hidden !important;
+}
+
+html[data-rb="on"][data-rb-blocked="1"] body {
+  visibility: hidden !important;
+}
+
+#reel-blocker-overlay {
+  all: initial;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  visibility: visible !important;
+}

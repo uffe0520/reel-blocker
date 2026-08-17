@@ -1,0 +1,40 @@
+/*
+ * Reel Blocker: Facebook.
+ *
+ * Same reasoning as Instagram: class names are generated, hrefs and ARIA
+ * labels are not. Reels live under /reel/ and /reels/.
+ *
+ * Chat threads under /messages/ are excluded so a reel a friend sent you is
+ * left as an ordinary link instead of the message row vanishing.
+ *
+ * Every rule is scoped to [data-rb-site="facebook"]. The extension loads one
+ * stylesheet per site, but the userscript build ships all of them in a single
+ * style element, and /reel/ means different things on different sites.
+ */
+
+html[data-rb="on"][data-rb-site="facebook"]:not([data-rb-zone="messages"]) a[href^="/reel/"],
+html[data-rb="on"][data-rb-site="facebook"]:not([data-rb-zone="messages"]) a[href^="/reels/"],
+html[data-rb="on"][data-rb-site="facebook"]:not([data-rb-zone="messages"]) a[href*="facebook.com/reel/"],
+html[data-rb="on"][data-rb-site="facebook"]:not([data-rb-zone="messages"]) a[href*="facebook.com/reels/"] {
+  display: none !important;
+}
+
+/* The Reels tab in the top bar is a list item wrapping the link. Hiding only
+   the link leaves the list item behind, measured on the live site as a 130x56
+   hole in the navigation bar, so take the whole item. */
+html[data-rb="on"][data-rb-site="facebook"] [role="navigation"] li:has(a[href*="/reel/"]),
+html[data-rb="on"][data-rb-site="facebook"] [role="navigation"] li:has(a[href*="/reels/"]) {
+  display: none !important;
+}
+
+/* Left rail entry and the reels tray that sits inside the news feed.
+   Note that Facebook localises these labels, unlike Instagram: on a Danish
+   account a feed reel is labelled "Åbn reel i Reels-fremviseren". The href
+   rules above are what actually carry non English accounts, and these are a
+   supplement rather than the main mechanism. */
+html[data-rb="on"][data-rb-site="facebook"] [aria-label="Reels"],
+html[data-rb="on"][data-rb-site="facebook"] [aria-label="Reels and short videos"],
+html[data-rb="on"][data-rb-site="facebook"] [aria-label="Reels and Short Videos"],
+html[data-rb="on"][data-rb-site="facebook"] div[data-pagelet="VideoChainingFeedUnit"] {
+  display: none !important;
+}

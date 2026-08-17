@@ -1,0 +1,20 @@
+{
+  "name": "reel-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension that blocks Reels, Shorts and other short video feeds while leaving stories, messages and normal posts alone.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test 'test/*.test.js'",
+    "icons": "node tools/make-icons.mjs",
+    "userscript": "node tools/make-userscript.mjs",
+    "build": "./build.sh",
+    "build:safari": "./build.sh safari",
+    "probe": "node tools/make-probe.mjs",
+    "build:firefox-sign": "./build.sh firefox-sign",
+    "store": "node tools/make-store-assets.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

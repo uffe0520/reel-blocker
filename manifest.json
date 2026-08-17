@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Blocker",
+  "version": "1.0.0",
+  "description": "Blocks Reels, Shorts and other endless short video feeds. Stories, messages and normal posts keep working.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.fb.watch/*",
+    "*://*.youtube.com/*",
+    "*://*.tiktok.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Reel Blocker",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": [
+        "src/rules.js",
+        "src/dom.js",
+        "src/host-extension.js",
+        "src/content.js"
+      ],
+      "css": ["styles/common.css", "styles/instagram.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.facebook.com/*", "*://*.fb.watch/*"],
+      "js": [
+        "src/rules.js",
+        "src/dom.js",
+        "src/host-extension.js",
+        "src/content.js"
+      ],
+      "css": ["styles/common.css", "styles/facebook.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": [
+        "src/rules.js",
+        "src/dom.js",
+        "src/host-extension.js",
+        "src/content.js"
+      ],
+      "css": ["styles/common.css", "styles/youtube.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.tiktok.com/*"],
+      "js": [
+        "src/rules.js",
+        "src/dom.js",
+        "src/host-extension.js",
+        "src/content.js"
+      ],
+      "css": ["styles/common.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-blocking": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "Turn Reel Blocker on or off"
+    }
+  }
+}

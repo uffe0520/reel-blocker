@@ -1,0 +1,30 @@
+/*
+ * Reel Blocker: YouTube Shorts.
+ *
+ * YouTube renders through named custom elements, which are far more stable
+ * than class names, so the selectors here can be precise.
+ *
+ * Normal videos, subscriptions, playlists and search are left alone.
+ *
+ * Every rule is scoped to [data-rb-site="youtube"], for the same reason as
+ * the other sheets: the userscript build ships all of them together.
+ */
+
+/* Shorts shelves on the home page, the subscriptions feed and search. */
+html[data-rb="on"][data-rb-site="youtube"] ytd-reel-shelf-renderer,
+html[data-rb="on"][data-rb-site="youtube"] ytd-rich-shelf-renderer[is-shorts],
+html[data-rb="on"][data-rb-site="youtube"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-rb="on"][data-rb-site="youtube"] ytd-reel-item-renderer,
+html[data-rb="on"][data-rb-site="youtube"] ytm-shorts-lockup-view-model,
+html[data-rb="on"][data-rb-site="youtube"] grid-shelf-view-model {
+  display: none !important;
+}
+
+/* Shorts entry in the sidebar, the mini sidebar and the mobile tab bar. */
+html[data-rb="on"][data-rb-site="youtube"] ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-rb="on"][data-rb-site="youtube"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-rb="on"][data-rb-site="youtube"] ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-rb="on"][data-rb-site="youtube"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-rb="on"][data-rb-site="youtube"] ytm-pivot-bar-item-renderer:has([href^="/shorts"]) {
+  display: none !important;
+}
