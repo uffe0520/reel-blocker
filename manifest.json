@@ -3,13 +3,16 @@
   "name": "Reel Blocker",
   "version": "1.0.0",
   "description": "Blocks Reels, Shorts and other endless short video feeds. Stories, messages and normal posts keep working.",
+  "homepage_url": "https://github.com/uffe0520/reel-blocker",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "*://*.instagram.com/*",
     "*://*.facebook.com/*",
@@ -32,47 +35,67 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://*.instagram.com/*"],
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
       "js": [
         "src/rules.js",
         "src/dom.js",
         "src/host-extension.js",
         "src/content.js"
       ],
-      "css": ["styles/common.css", "styles/instagram.css"],
+      "css": [
+        "styles/common.css",
+        "styles/instagram.css"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.facebook.com/*", "*://*.fb.watch/*"],
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.fb.watch/*"
+      ],
       "js": [
         "src/rules.js",
         "src/dom.js",
         "src/host-extension.js",
         "src/content.js"
       ],
-      "css": ["styles/common.css", "styles/facebook.css"],
+      "css": [
+        "styles/common.css",
+        "styles/facebook.css"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.youtube.com/*"],
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
       "js": [
         "src/rules.js",
         "src/dom.js",
         "src/host-extension.js",
         "src/content.js"
       ],
-      "css": ["styles/common.css", "styles/youtube.css"],
+      "css": [
+        "styles/common.css",
+        "styles/youtube.css"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://*.tiktok.com/*"],
+      "matches": [
+        "*://*.tiktok.com/*"
+      ],
       "js": [
         "src/rules.js",
         "src/dom.js",
         "src/host-extension.js",
         "src/content.js"
       ],
-      "css": ["styles/common.css"],
+      "css": [
+        "styles/common.css"
+      ],
       "run_at": "document_start"
     }
   ],

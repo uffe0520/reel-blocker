@@ -17,10 +17,10 @@ the screenshot pages in `dist/store/`.
 - A Google account, and a one time **$5 developer registration fee** at
   <https://chrome.google.com/webstore/devconsole>. There is no way around the
   fee, and it is charged once, not per extension.
-- A public URL for the privacy policy. [PRIVACY.md](PRIVACY.md) is written and
-  ready; push this repo to GitHub and link the rendered file, or paste it into
-  a public gist. The store will not accept a submission without a reachable
-  URL here.
+- A public URL for the privacy policy. Done: the repo is public and the
+  policy is live at
+  <https://github.com/uffe0520/reel-blocker/blob/main/PRIVACY.md>
+  (verified reachable, HTTP 200).
 
 ## Visibility: pick Unlisted
 
@@ -76,8 +76,9 @@ reels mixed into your feed are removed as you scroll.
 WHAT IT BLOCKS
 
 Instagram: the Reels tab in the sidebar, reel permalinks, the Reels tab on
-profiles, reels in your feed, and reel audio pages. Optionally the Explore
-page, which is mostly reels now.
+profiles, reels in your feed, and reel audio pages. The Explore page is also
+blocked, because it is now almost entirely reels, and it can be switched back
+on. Search and hashtag pages keep working either way.
 
 Facebook: reel permalinks, the Reels entry in the sidebar, and the reels tray
 that sits inside the news feed. Optionally Facebook Watch.
@@ -166,22 +167,24 @@ determine creditworthiness or for lending.
 
 **Privacy policy URL**
 
-The public URL where you published [PRIVACY.md](PRIVACY.md).
+```
+https://github.com/uffe0520/reel-blocker/blob/main/PRIVACY.md
+```
 
 ## Screenshots
 
-At least one is required, 1280x800 or 640x400 PNG. Two ready made pages are
-generated for you:
+At least one is required, 1280x800 or 640x400 PNG. Two are rendered for you by
+the build, already at exactly 1280x800:
 
-```bash
-open dist/store/shot-1-block-screen.html
-open dist/store/shot-2-popup.html
+```
+dist/store/png/shot-1-block-screen.png
+dist/store/png/shot-2-popup.png
 ```
 
-Open each in Chrome, size the window so the page fits with no scrollbars, and
-capture with Cmd+Shift+4 then Space to grab the window. Crop to 1280x800 if
-needed. Both pages are built from the real popup and block screen source, so
-they show the actual interface rather than a mockup.
+Both are generated from the real popup and block screen source through headless
+Chrome, so they show the actual interface at the exact size the store wants,
+with no cropping needed. The popup shot renders the real shipped defaults, so it
+cannot show a state the extension never has.
 
 A stronger third screenshot, if you want one: a real Instagram feed with the
 extension running, next to the same feed without it. That one has to be taken

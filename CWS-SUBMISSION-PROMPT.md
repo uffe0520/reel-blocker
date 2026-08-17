@@ -12,7 +12,7 @@ Before pasting, confirm all four:
 - [ ] Signed into the Google account that holds the developer registration.
 - [ ] The $5 registration fee is paid and the account is active.
 - [ ] `dist/store/reel-blocker-chrome.zip` exists. Run `./build.sh` if not.
-- [ ] The privacy policy is live at a public URL. Have it on the clipboard.
+- [x] The privacy policy is live: https://github.com/uffe0520/reel-blocker/blob/main/PRIVACY.md
 
 ---
 
@@ -73,8 +73,9 @@ reels mixed into your feed are removed as you scroll.
 WHAT IT BLOCKS
 
 Instagram: the Reels tab in the sidebar, reel permalinks, the Reels tab on
-profiles, reels in your feed, and reel audio pages. Optionally the Explore
-page, which is mostly reels now.
+profiles, reels in your feed, and reel audio pages. The Explore page is also
+blocked, because it is now almost entirely reels, and it can be switched back
+on. Search and hashtag pages keep working either way.
 
 Facebook: reel permalinks, the Reels entry in the sidebar, and the reels tray
 that sits inside the news feed. Optionally Facebook Watch.
@@ -120,8 +121,10 @@ Field: Language
 English (United States)
 
 For the store icon and screenshots: tell me which slots are empty and what
-each one requires, including pixel dimensions. I will upload the images
-myself. Do not attempt an upload.
+each one requires, including pixel dimensions. The files are ready at
+dist/store/png/shot-1-block-screen.png and dist/store/png/shot-2-popup.png,
+and the icon is icons/icon-128.png. I will upload them myself. Do not attempt
+an upload.
 
 ## Step 3: Privacy tab
 
@@ -153,7 +156,7 @@ purposes unrelated to the single purpose, and is not used for creditworthiness
 or lending.
 
 Field: Privacy policy URL
-Ask me for this and paste what I give you. Do not invent a URL.
+https://github.com/uffe0520/reel-blocker/blob/main/PRIVACY.md
 
 ## Step 4: Distribution tab
 
